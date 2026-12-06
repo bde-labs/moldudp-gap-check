@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m moldudp_gap_check.cli "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 0 samples/clean.txt
+expect 0 --itch samples/clean.txt
+expect 1 samples/sequence_problems.txt
+expect 1 --itch samples/itch_problems.txt
+expect 0 samples/itch_problems.txt
+expect 1 samples/big_gap.txt
+expect 2 samples/not_hex.txt
+expect 2 samples/missing.txt
+expect 2 --bogus
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
