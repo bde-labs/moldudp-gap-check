@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moldudp-gap-check"
+version = "0.1.0"
+description = "Check recorded MoldUDP64 packets for sequence gaps and ITCH message lengths."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["moldudp64", "itch", "market-data", "packet-analysis", "validation"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Topic :: Software Development :: Testing"]
+dependencies = []
+
+[project.scripts]
+moldudp-gap-check = "moldudp_gap_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/moldudp-gap-check"
+Repository = "https://github.com/bde-labs/moldudp-gap-check"
+Issues = "https://github.com/bde-labs/moldudp-gap-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["moldudp_gap_check*"]
