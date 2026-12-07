@@ -1,0 +1,7 @@
+# Made-up packets for --itch: one wrong length, one unknown type, one empty message.
+# S should be 12 bytes, this has 13
+53455353 494f4e30 30310000 00000000 00010001 000d5354 5b626970 777e858c 939aa1
+# type Z is not in the table
+53455353 494f4e30 30310000 00000000 00020001 000c5a5b 62697077 7e858c93 9aa1
+# a zero-length message is valid
+53455353 494f4e30 30310000 00000000 00030002 00000027 52535a61 686f767d 848b9299 a0a7aeb5 bcc3cad1 d8dfe6ed f4fb070e 151c232a 31383f46 4d545b
